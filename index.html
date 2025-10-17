@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UniCombination | Combine Two Images</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      text-align: center;
+      background: linear-gradient(135deg, #74ABE2, #5563DE);
+      color: #fff;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 40px 20px;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+      letter-spacing: 1px;
+    }
+
+    p {
+      margin-bottom: 20px;
+      font-size: 1.1rem;
+    }
+
+    .upload-box {
+      background: #ffffff22;
+      border: 2px dashed #fff;
+      border-radius: 15px;
+      padding: 20px;
+      width: 90%;
+      max-width: 500px;
+      margin-bottom: 20px;
+    }
+
+    input[type="file"] {
+      display: block;
+      margin: 10px auto;
+      color: #fff;
+    }
+
+    button {
+      background-color: #ffdd57;
+      color: #333;
+      font-size: 1rem;
+      padding: 10px 25px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    button:hover {
+      background-color: #ffe681;
+    }
+
+    canvas {
+      margin-top: 25px;
+      border-radius: 10px;
+      border: 3px solid #fff;
+      max-width: 95%;
+    }
+
+    #downloadBtn {
+      display: none;
+      margin-top: 15px;
+      background: #00ffb3;
+      color: #222;
+    }
+
+    footer {
+      margin-top: 40px;
+      font-size: 0.9rem;
+      opacity: 0.8;
+    }
+
+    .ads-box {
+      background: #ffffff33;
+      color: #222;
+      margin-top: 20px;
+      border-radius: 10px;
+      padding: 10px;
+      width: 90%;
+      max-width: 400px;
+      text-align: center;
+    }
+
+    .pro-section {
+      margin-top: 40px;
+      background: #ffffff11;
+      border-radius: 15px;
+      padding: 20px;
+      width: 90%;
+      max-width: 500px;
+    }
+
+    .pro-feature {
+      background: #ffffff22;
+      margin: 10px;
+      padding: 10px;
+      border-radius: 10px;
+    }
+
+    .pro-btn {
+      background-color: #00ffb3;
+      color: #222;
+      font-weight: 600;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <h1>🌈 UniCombination</h1>
+  <p>Combine two images into one — simple, fast, and creative!</p>
+
+  <div class="upload-box">
+    <input type="file" id="image1" accept="image/*">
+    <input type="file" id="image2" accept="image/*">
+    <button onclick="combineImages()">Combine Images</button>
+  </div>
+
+  <canvas id="canvas"></canvas>
+  <button id="downloadBtn" onclick="downloadImage()">Download Combined Image</button>
+
+  <!-- Ad Section -->
+  <div class="ads-box">
+    <p style="color:#fff;">Ad space (Google AdSense goes here)</p>
+    <!-- Example placeholder — replace with your AdSense script once approved -->
+    <!-- <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=YOUR-ADSENSE-ID" crossorigin="anonymous"></script> -->
+    <!-- <ins class="adsbygoogle"
+         style="display:block"
+         data-ad-client="YOUR-ADSENSE-ID"
+         data-ad-slot="1234567890"
+         data-ad-format="auto"
+         data-full-width-responsive="true"></ins>
+    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script> -->
+  </div>
+
+  <!-- Pro Features Section -->
+  <div class="pro-section">
+    <h2>✨ UniCombination Pro (Coming Soon)</h2>
+    <div class="pro-feature">🔄 Blend two images with adjustable transparency</div>
+    <div class="pro-feature">🎨 Add filters, backgrounds, or color overlays</div>
+    <div class="pro-feature">🖼️ Choose layout: Side-by-side / Top-bottom / Overlay</div>
+    <div class="pro-feature">⚡ High-resolution download & watermark removal</div>
+    <button class="pro-btn">Join Waitlist</button>
+  </div>
+
+  <footer>
+    © 2025 UniCombination | Created with ❤️ for creativity
+  </footer>
+
+  <script>
+    function combineImages() {
+      const img1Input = document.getElementById('image1').files[0];
+      const img2Input = document.getElementById('image2').files[0];
+
+      if (!img1Input || !img2Input) {
+        alert("Please upload both images first!");
+        return;
+      }
+
+      const img1 = new Image();
+      const img2 = new Image();
+
+      img1.onload = function() {
+        img2.onload = function() {
+          const canvas = document.getElementById('canvas');
+          const ctx = canvas.getContext('2d');
+
+          // Combine both images at same height
+          const height = Math.min(img1.height, img2.height);
+          const scale1 = height / img1.height;
+          const scale2 = height / img2.height;
+
+          const width1 = img1.width * scale1;
+          const width2 = img2.width * scale2;
+
+          canvas.width = width1 + width2;
+          canvas.height = height;
+
+          ctx.drawImage(img1, 0, 0, width1, height);
+          ctx.drawImage(img2, width1, 0, width2, height);
+
+          document.getElementById('downloadBtn').style.display = 'inline-block';
+        };
+        img2.src = URL.createObjectURL(img2Input);
+      };
+      img1.src = URL.createObjectURL(img1Input);
+    }
+
+    function downloadImage() {
+      const canvas = document.getElementById('canvas');
+      const link = document.createElement('a');
+      link.download = 'unicombination.png';
+      link.href = canvas.toDataURL();
+      link.click();
+    }
+  </script>
+</body>
+</html>
